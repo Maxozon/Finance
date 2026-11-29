@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мои финансы</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f6df6">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Финансы"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#f3f5f9;--cd:#fff;--tx:#1a2232;--mu:#778199;--ln:#e5e9f0;--ac:#2f6df6;--gr:#1fa971;--rd:#e5484d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e131b;--cd:#18202c;--tx:#eaeef5;--mu:#8d99b0;--ln:#273245;--ac:#6b9bff;--gr:#35c88b;--rd:#ff6b70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e131b;--cd:#18202c;--tx:#eaeef5;--mu:#8d99b0;--ln:#273245;--ac:#6b9bff;--gr:#35c88b;--rd:#ff6b70;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{font:15px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding:14px 14px 96px}
+.cd{background:var(--cd);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,30,60,.07)}
+.hero{background:linear-gradient(135deg,#2f6df6,#7c4dff);color:#fff}
+.hero small{opacity:.8}.big{font-size:32px;font-weight:700;margin:2px 0 10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g3 b{display:block;font-size:14px}.g3 small{font-size:11px}
+small,.mu{color:var(--mu);font-size:12px}.hero small{color:#fff}
+h3{margin:0 0 10px;font-size:16px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hd b{text-transform:capitalize}
+.bt{border:0;background:var(--bg);color:var(--tx);border-radius:10px;padding:6px 12px;font-size:16px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ln)}.row:first-of-type{border-top:0}
+.row .f{flex:1;min-width:0}.row .f div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.pl{color:var(--gr)}.mi{color:var(--rd)}.num{font-weight:600;white-space:nowrap}
+.bar{height:8px;border-radius:6px;background:var(--ln);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:6px;background:var(--ac)}
+.don{width:92px;height:92px;border-radius:50%;flex:none;position:relative}.don:after{content:"";position:absolute;inset:20px;background:var(--cd);border-radius:50%}
+.lg{flex:1;font-size:12px}.lg div{display:flex;justify-content:space-between;gap:6px;padding:2px 0}.dt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;width:110px;text-align:right}
+nav{display:flex;background:var(--cd);border-top:1px solid var(--ln)}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:8px 0 10px;font-size:11px}nav button span{display:block;font-size:20px}nav .on{color:var(--ac);font-weight:600}
+.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:30px;box-shadow:0 6px 16px rgba(47,109,246,.4)}
+#sh{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end}#sh.on{display:flex}
+.sheet{background:var(--cd);width:100%;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+.sheet input{width:100%;box-sizing:border-box;text-align:left;margin-top:8px}.sheet #am{font-size:26px;text-align:center;font-weight:700}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:6px}.seg button{flex:1;border:0;background:none;color:var(--tx);padding:8px;border-radius:10px;font-size:14px}.seg .on{background:var(--cd);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips button{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:20px;padding:6px 11px;font-size:13px}.chips .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sv{width:100%;margin-top:14px;border:0;background:var(--ac);color:#fff;border-radius:14px;padding:13px;font-size:16px;font-weight:600}
+.wr{background:rgba(229,72,77,.12);color:var(--rd);border-radius:10px;padding:8px 10px;font-size:12px;margin-top:10px}.hero .wr{background:rgba(255,255,255,.2);color:#fff}
+.del{border:0;background:var(--rd);color:#fff;border-radius:8px;padding:5px 9px;font-size:12px}
+.tb{border-collapse:collapse;width:100%;font-size:13px}.tb th,.tb td{padding:9px 10px;text-align:right;white-space:nowrap;border-top:1px solid var(--ln)}.tb th{color:var(--mu);font-weight:500;border:0}.tb td:first-child,.tb th:first-child{text-align:left;position:sticky;left:0;background:var(--cd)}.tt td{font-weight:700}
+
+:root{--cd:rgba(255,255,255,.55);--cs:#f1f4fb;--gi:rgba(255,255,255,.5);--gl:rgba(255,255,255,.75);--ln:rgba(110,120,150,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cd:rgba(34,42,64,.5);--cs:#1c2434;--gi:rgba(255,255,255,.09);--gl:rgba(255,255,255,.14);--ln:rgba(255,255,255,.1)}}
+:root[data-theme="dark"]{--cd:rgba(34,42,64,.5);--cs:#1c2434;--gi:rgba(255,255,255,.09);--gl:rgba(255,255,255,.14);--ln:rgba(255,255,255,.1)}
+html{background:radial-gradient(60% 40% at 12% 6%,#a9c2ff,transparent 70%),radial-gradient(50% 40% at 98% 28%,#dcb8ff,transparent 70%),radial-gradient(60% 45% at 18% 88%,#9fe8da,transparent 70%),radial-gradient(55% 40% at 92% 96%,#ffc6dc,transparent 70%),#e9eefb fixed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){background:radial-gradient(60% 40% at 12% 6%,#2c47a8,transparent 70%),radial-gradient(50% 40% at 98% 28%,#5a2f9e,transparent 70%),radial-gradient(60% 45% at 18% 88%,#136b6b,transparent 70%),#0b1020 fixed}}
+body{background:none}
+body:before{content:"";position:fixed;inset:-15%;z-index:-1;background:radial-gradient(35% 25% at 30% 30%,rgba(255,255,255,.35),transparent 70%),radial-gradient(30% 25% at 75% 70%,rgba(120,150,255,.25),transparent 70%);animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
+.cd{background:var(--cd);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--gl);border-radius:28px;box-shadow:0 10px 32px rgba(40,60,130,.13),inset 0 1px 0 rgba(255,255,255,.45)}
+.hero{background:linear-gradient(135deg,rgba(47,109,246,.9),rgba(124,77,255,.88));border-color:rgba(255,255,255,.4);box-shadow:0 16px 36px rgba(76,80,220,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+nav{margin:0 14px 10px;padding:3px;border-radius:34px;border:1px solid var(--gl);background:var(--cd);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:0 10px 30px rgba(40,60,130,.18)}
+nav button{margin:3px;border-radius:28px;transition:background .25s,color .25s}nav .on{background:rgba(47,109,246,.16)}
+.fab{bottom:calc(96px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,#3f7bff,#7c4dff);border:1px solid rgba(255,255,255,.4)}
+.sheet{background:var(--cd);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border:1px solid var(--gl);border-bottom:0}
+input,.bt,.seg,.chips button,.ic{background:var(--gi)!important;border-color:var(--gl)}
+.seg .on{background:var(--cd)!important}.chips .on{background:var(--ac)!important}
+.sv{background:linear-gradient(135deg,#3f7bff,#7c4dff)}
+.tb td:first-child,.tb th:first-child{background:var(--cs)}
+.don:after{display:none}.don{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 26px),#000 calc(100% - 25px));mask:radial-gradient(farthest-side,transparent calc(100% - 26px),#000 calc(100% - 25px))}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-120deg)}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes fd{from{opacity:0}}
+@keyframes drift{to{transform:translate3d(5%,4%,0) scale(1.1)}}
+.go>.cd,.go>.seg{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.go>:nth-child(2){animation-delay:.07s}.go>:nth-child(3){animation-delay:.14s}.go>:nth-child(4){animation-delay:.21s}.go>:nth-child(5){animation-delay:.28s}
+.go .bar i{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) .2s both}
+.go .don{animation:pop .9s cubic-bezier(.2,.8,.2,1) .2s both}
+#sh.on{animation:fd .25s}#sh.on .sheet{animation:up .4s cubic-bezier(.2,.9,.3,1)}
+button{transition:transform .15s}button:active,.row:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="v"><div class="cd mu">Загрузка…</div></main>
+<button class="fab" data-a="add" aria-label="Добавить">+</button>
+<nav id="nv"></nav>
+<div id="sh"><div class="sheet">
+<div class="seg"><button id="te" data-a="type:e">Расход</button><button id="ti" data-a="type:i">Доход</button></div>
+<input id="am" type="number" inputmode="decimal" placeholder="0 ₽">
+<div class="chips" id="ch"></div>
+<input id="dt" type="date"><input id="nt" type="text" placeholder="Комментарий (необязательно)">
+<button class="sv" data-a="save">Сохранить</button>
+<button class="sv" style="background:var(--bg);color:var(--mu);margin-top:8px" data-a="close">Отмена</button>
+</div></div>
+<input type="file" id="fi" accept=".json,application/json" hidden>
+<script>
+const CE=[["Продукты","🛒"],["Лечение","💊"],["Фастфуд","🍔"],["Одежда/обувь","👕"],["Проезд","🚌"],["Подписки+тариф","📱"],["Машина","🚗"],["Бензин","⛽"],["Стрижка","✂️"],["Другое","📦"]];
+const CI=[["Смены","💼"],["Кешбек","💳"],["Проценты","🏦"],["Прочее","➕"],["Степуха","🎓"]];
+const IC={};[...CE,...CI].forEach(([n,i])=>IC[n]=i);
+const PAL=["#2f6df6","#7c4dff","#1fa971","#f5a524","#e5484d","#12b5cb","#d6409f","#8a94a6","#4caf50","#ff7a45"];
+let kind="e",vw="m",open=null,S={acc:[],debts:[],goals:[],res:0,ops:[]},tab="home",sel=null,ty="e",ct="";
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let mo=iso(new Date()).slice(0,7);
+const $=s=>document.querySelector(s),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fm=n=>Math.round(n).toLocaleString("ru-RU")+"\u00a0₽";
+const mlab=m=>new Date(m+"-01T12:00").toLocaleDateString("ru-RU",{month:"long",year:"numeric"});
+let ref=null,tm;
+function init(){
+ try{const x=localStorage.getItem("fin");if(x)S=Object.assign(S,JSON.parse(x));}catch(e){}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+ render();
+}
+function save(){clearTimeout(tm);tm=setTimeout(async()=>{try{if(ref)await ref.set(S);else localStorage.setItem("fin",JSON.stringify(S));}catch(e){}},400);}
+function calc(){const a=sum(S.acc,x=>+x.v||0),d=sum(S.debts,x=>(+x.s||0)-(+x.r||0));return{a,d,t:a+d,f:a+d-S.res,fr:a-S.res};}
+function mhead(){return `<div class="hd"><button class="bt" data-a="mo:-1">‹</button><b>${mlab(mo)}</b><button class="bt" data-a="mo:1">›</button></div>`;}
+function home(){
+ const c=calc(),ops=S.ops.filter(o=>o.d.startsWith(mo)),inc=sum(ops.filter(o=>o.t=="i"),o=>o.a),ex=sum(ops.filter(o=>o.t=="e"),o=>o.a);
+ const bc={};ops.filter(o=>o.t=="e").forEach(o=>bc[o.c]=(bc[o.c]||0)+o.a);
+ const cs=Object.entries(bc).sort((a,b)=>b[1]-a[1]);let ac=0;
+ const grad=cs.map(([k,v],i)=>{const s=ac/ex*360;ac+=v;return `${PAL[i%10]} ${s}deg ${ac/ex*360}deg`;}).join(",");
+ return `<div class="cd hero"><small>Капитал</small><div class="big">${cu("h0",c.t)}</div>
+ <div class="g3"><div><small>Без долгов</small><b>${cu("h1",c.a)}</b></div><div><small>Свободные</small><b>${cu("h2",c.f)}</b></div><div><small>Своб. без долгов</small><b>${cu("h3",c.fr)}</b></div></div>
+ ${c.fr<0?'<div class="wr">Часть отложенного держится на возврате долгов</div>':""}</div>
+ <div class="cd">${mhead()}<div class="g3"><div><small>Доходы</small><b class="pl">${cu("m0",inc)}</b></div><div><small>Расходы</small><b class="mi">${cu("m1",ex)}</b></div><div><small>Баланс</small><b>${cu("m2",inc-ex)}</b></div></div>
+ ${inc?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,(inc-ex)/inc*100))}%;background:var(--gr)"></i></div><small>Норма сбережений ${Math.round((inc-ex)/inc*100)}%</small>`:""}</div>
+ <div class="cd"><h3>Расходы по категориям</h3>${ex?`<div class="row" style="border:0;align-items:flex-start"><div class="don" style="background:conic-gradient(${grad})"></div><div class="lg">${cs.slice(0,6).map(([k,v],i)=>`<div><span><i class="dt" style="background:${PAL[i%10]}"></i>${esc(k)}</span><b>${Math.round(v/ex*100)}%</b></div>`).join("")}</div></div>`:'<div class="mu">В этом месяце расходов нет</div>'}</div>`;
+}
+function opsv(){
+ const L=kind=="e"?CE:CI,seg=`<div class="seg"><button class="${kind=="e"?"on":""}" data-a="kind:e">Расходы</button><button class="${kind=="i"?"on":""}" data-a="kind:i">Доходы</button></div><div class="seg"><button class="${vw=="m"?"on":""}" data-a="vw:m">За месяц</button><button class="${vw=="t"?"on":""}" data-a="vw:t">По месяцам</button></div>`;
+ const cell=(n,m)=>sum(S.ops.filter(o=>o.t==kind&&o.c==n&&o.d.startsWith(m)),o=>o.a),nf=v=>v?Math.round(v).toLocaleString("ru-RU"):"–";
+ if(vw=="t"){const ms=[...new Set(S.ops.map(o=>o.d.slice(0,7)).concat(mo))].sort(),sh=m=>new Date(m+"-01T12:00").toLocaleDateString("ru-RU",{month:"short"}).replace(".","");
+  const tt=ms.map(m=>sum(L,x=>cell(x[0],m)));
+  return seg+`<div class="cd" style="padding:6px 0;overflow-x:auto"><table class="tb"><tr><th>Статья</th>${ms.map(m=>`<th>${sh(m)}</th>`).join("")}<th>Итого</th></tr>
+  <tr class="tt"><td>Всего</td>${tt.map(v=>`<td>${nf(v)}</td>`).join("")}<td>${nf(sum(tt,v=>v))}</td></tr>
+  ${L.map(([n])=>`<tr><td>${esc(n)}</td>${ms.map(m=>`<td>${nf(cell(n,m))}</td>`).join("")}<td>${nf(sum(ms,m=>cell(n,m)))}</td></tr>`).join("")}</table></div>`;}
+ const ops=S.ops.filter(o=>o.t==kind&&o.d.startsWith(mo)),tot=sum(ops,o=>o.a),cur=iso(new Date());
+ return seg+`<div class="cd">${mhead()}<div class="big" style="font-size:30px;margin:0">${cu("u0",tot)}</div><small>${kind=="e"?"Всего расходов":"Всего доходов"} за месяц</small></div>
+ <div class="cd" style="padding:6px 16px">`+L.map(([n,ic],i)=>{const os=ops.filter(o=>o.c==n).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id),v=sum(os,o=>o.a),op=open==n;
+  return `<div class="row" data-a="open:${esc(n)}"><div class="ic" style="background:var(--bg)">${ic}</div><div class="f"><div>${esc(n)}</div><div class="bar"><i style="width:${tot?v/tot*100:0}%;background:${PAL[i%10]}"></i></div></div><div class="num">${v?fm(v):"–"}</div></div>`+
+  (op?`<div style="padding:0 0 8px 46px">${os.map(o=>`<div class="row" style="padding:6px 0"><div class="f"><small>${o.d.slice(8)}.${o.d.slice(5,7)}${o.m?" · "+esc(o.m):""}</small></div><b style="font-size:14px">${fm(o.a)}</b><button class="del" data-a="del:${o.id}">✕</button></div>`).join("")}
+   <div class="row" style="border:0"><input id="qa" type="number" inputmode="decimal" placeholder="Сумма" style="flex:1;width:auto"><button class="del" style="background:var(--ac);padding:9px 14px;font-size:14px" data-a="qa:${esc(n)}">Добавить</button></div></div>`:"");}).join("")+`</div>`;
+}
+function cap(){
+ const c=calc();
+ return `<div class="cd"><h3>Счета · ${fm(c.a)}</h3>${S.acc.map((x,i)=>`<div class="row"><div class="f">${esc(x.n)}</div><input type="number" inputmode="decimal" value="${x.v}" data-i="acc.v.${i}"></div>`).join("")}</div>
+ <div class="cd"><h3>Мне должны · ${fm(c.d)}</h3>${S.debts.map((x,i)=>{const l=x.s-x.r;return `<div class="row"><div class="f"><div>${esc(x.n)}</div><small>${l<0?"переплата":"осталось"} ${fm(Math.abs(l))} из ${fm(x.s)}</small><div class="bar"><i style="width:${Math.min(100,x.r/x.s*100)}%;background:var(--gr)"></i></div></div><input type="number" inputmode="decimal" value="${x.r}" data-i="debts.r.${i}"></div>`;}).join("")}<small>Поле справа — сколько уже вернули</small></div>
+ <div class="cd"><h3>Резервная копия</h3><small>Данные хранятся только в этом телефоне. Делайте копию раз в неделю.</small><div style="display:flex;gap:8px;margin-top:10px"><button class="sv" style="margin:0" data-a="exp">Скачать</button><button class="sv" style="margin:0;background:var(--bg);color:var(--tx)" data-a="imp">Загрузить</button></div></div>
+ <div class="cd"><div class="row" style="border:0"><div class="f"><b>Отложено под цели</b></div><input type="number" inputmode="decimal" value="${S.res}" data-i="res"></div></div>`;
+}
+function goals(){
+ return S.goals.map((g,i)=>{const p=Math.min(1,S.res/g.t);return `<div class="cd"><div class="row" style="border:0;padding:0"><div class="f"><b>${esc(g.n)}</b><div class="mu">${p>=1?"Достигнута":"осталось "+fm(g.t-S.res)}</div></div><input type="number" inputmode="decimal" value="${g.t}" data-i="goals.t.${i}"></div><div class="bar"><i style="width:${p*100}%"></i></div><small>${Math.round(p*100)}%</small></div>`;}).join("")||'<div class="cd mu">Целей нет</div>';
+}
+const LV={},RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const cu=(k,v)=>`<span data-k="${k}" data-n="${v}">${fm(v)}</span>`;
+function anim(){document.querySelectorAll("[data-n]").forEach(el=>{const to=+el.dataset.n,k=el.dataset.k,from=LV[k]??0;LV[k]=to;if(RM||from==to)return;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=fm(from+(to-from)*e);if(p<1)requestAnimationFrame(f);})(t0);});}
+function boom(){const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext("2d"),P=Array.from({length:70},()=>({x:c.width/2,y:c.height*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,r:Math.random()*5+3,c:PAL[Math.random()*10|0],a:1}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a-=.012;x.globalAlpha=Math.max(0,p.a);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6);});if(++n<100)requestAnimationFrame(f);else c.remove();})();}
+function render(f){
+ const v=$("#v");v.classList.toggle("go",!!f);v.innerHTML={home,ops:opsv,cap,goals}[tab]();anim();
+ try{if(f&&tab=="goals"&&!RM){const nw=S.goals.filter(g=>S.res>=g.t&&!sessionStorage.getItem("cf"+g.n));nw.forEach(g=>sessionStorage.setItem("cf"+g.n,1));if(nw.length)boom();}}catch(e){}
+ $("#nv").innerHTML=[["home","🏠","Главная"],["ops","📊","Учёт"],["cap","💼","Капитал"],["goals","🎯","Цели"]].map(([k,i,l])=>`<button class="${tab==k?"on":""}" data-a="tab:${k}"><span>${i}</span>${l}</button>`).join("");
+}
+function chips(){const L=ty=="e"?CE:CI;if(!L.some(x=>x[0]==ct))ct="";$("#ch").innerHTML=L.map(([n,i])=>`<button class="${ct==n?"on":""}" data-a="cat:${esc(n)}">${i} ${esc(n)}</button>`).join("");$("#te").className=ty=="e"?"on":"";$("#ti").className=ty=="i"?"on":"";}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;try{navigator.vibrate&&navigator.vibrate(8);}catch(x){}const[a,p]=b.dataset.a.split(/:(.+)/);
+ if(a=="tab"){tab=p;sel=null;render(1);}
+ else if(a=="mo"){const d=new Date(mo+"-01T12:00");d.setMonth(d.getMonth()+ +p);mo=iso(d).slice(0,7);render(1);}
+ else if(a=="kind"){kind=p;open=null;render(1);}
+ else if(a=="vw"){vw=p;render(1);}
+ else if(a=="open"){open=open==p?null:p;render();}
+ else if(a=="qa"){const v=parseFloat($("#qa").value);if(!(v>0)){$("#qa").focus();return;}S.ops.push({id:Date.now(),d:mo==iso(new Date()).slice(0,7)?iso(new Date()):mo+"-01",t:kind,c:p,a:v,m:""});save();render();setTimeout(()=>{const q=$("#qa");q&&q.focus();},0);}
+ else if(a=="sel"){sel=sel==p?null:p;render();}
+ else if(a=="del"){S.ops=S.ops.filter(o=>o.id!=p);sel=null;save();render();}
+ else if(a=="add"){ty=kind;$("#sh").classList.add("on");$("#dt").value=iso(new Date());$("#am").value="";$("#nt").value="";ct="";chips();}
+ else if(a=="exp"){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download="finance-"+iso(new Date())+".json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+ else if(a=="imp")$("#fi").click();
+ else if(a=="close")$("#sh").classList.remove("on");
+ else if(a=="type"){ty=p;chips();}
+ else if(a=="cat"){ct=p;chips();}
+ else if(a=="save"){const v=parseFloat($("#am").value);if(!(v>0)||!ct){$("#am").focus();return;}
+  S.ops.push({id:Date.now(),d:$("#dt").value||iso(new Date()),t:ty,c:ct,a:v,m:$("#nt").value.trim()});mo=($("#dt").value||iso(new Date())).slice(0,7);
+  $("#sh").classList.remove("on");save();render();}
+});
+document.addEventListener("change",e=>{const k=e.target.dataset.i;if(!k)return;const p=k.split("."),v=parseFloat(e.target.value)||0;
+ if(p.length==1)S[p[0]]=v;else S[p[0]][+p[2]][p[1]]=v;save();render();});
+$("#fi").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.ops)||!Array.isArray(d.acc))throw 0;S=Object.assign({acc:[],debts:[],goals:[],res:0,ops:[]},d);save();render();alert("Данные загружены");}catch(x){alert("Не удалось прочитать файл");}e.target.value="";};r.readAsText(f);});
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+render(1);init();
+</script></body></html>
